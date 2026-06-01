@@ -84,12 +84,73 @@
 | 菜品管理 | `/admin/dishes` | 新增/编辑/上下架/删除 |
 | 评价管理 | `/admin/reviews` | 评价审核与删除 |
 
+## 团队协作
+
+### 首次拉取项目
+
+```bash
+# 克隆仓库
+git clone https://github.com/WanWan-cpu-ops/canteen-frontend.git
+
+# 进入项目目录
+cd canteen-frontend
+
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+```
+
+### 日常开发流程
+
+```bash
+# 拉取最新代码
+git pull origin main
+
+# 创建新分支进行开发
+git checkout -b feature/你的功能名
+
+# 开发完成后提交代码
+git add .
+git commit -m "描述你的修改内容"
+
+# 推送分支到远程
+git push origin feature/你的功能名
+
+# 在 GitHub 上创建 Pull Request 进行代码审查
+```
+
+### 分支命名规范
+
+| 分支类型 | 命名格式 | 示例 |
+|----------|----------|------|
+| 功能开发 | `feature/功能名` | `feature/user-profile` |
+| Bug修复 | `fix/问题描述` | `fix/login-error` |
+| 紧急修复 | `hotfix/问题描述` | `hotfix/security-patch` |
+
+### 提交信息规范
+
+```
+<类型>: <描述>
+
+类型:
+  feat     - 新功能
+  fix      - Bug修复
+  docs     - 文档更新
+  style    - 代码格式调整（不影响功能）
+  refactor - 代码重构
+  test     - 测试相关
+  chore    - 构建/工具变更
+```
+
 ## 快速开始
 
 ### 环境要求
 
 - Node.js >= 18.x
 - npm >= 9.x
+- Git >= 2.x
 
 ### 安装依赖
 

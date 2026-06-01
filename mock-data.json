@@ -1,0 +1,866 @@
+{
+  "auth": {
+    "login": {
+      "request": {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "username": "student001",
+          "password": "123456"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.mock-token-student001",
+          "user": {
+            "id": 1,
+            "username": "student001",
+            "email": "student001@school.edu.cn",
+            "phone": "13800138001",
+            "role": "student",
+            "reviewCount": 15,
+            "favoriteCount": 8,
+            "avgRating": 4.2
+          }
+        }
+      }
+    },
+    "loginAdmin": {
+      "request": {
+        "method": "POST",
+        "url": "/api/auth/login",
+        "body": {
+          "username": "admin",
+          "password": "admin123"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.mock-token-admin",
+          "user": {
+            "id": 3,
+            "username": "admin",
+            "email": "admin@school.edu.cn",
+            "phone": "13900139000",
+            "role": "admin",
+            "reviewCount": 0,
+            "favoriteCount": 0,
+            "avgRating": 0
+          }
+        }
+      }
+    },
+    "register": {
+      "request": {
+        "method": "POST",
+        "url": "/api/auth/register",
+        "body": {
+          "username": "newstudent",
+          "email": "newstudent@school.edu.cn",
+          "password": "password123"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "注册成功",
+        "data": null
+      }
+    },
+    "getProfile": {
+      "request": {
+        "method": "GET",
+        "url": "/api/auth/profile",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": {
+          "id": 1,
+          "username": "student001",
+          "email": "student001@school.edu.cn",
+          "phone": "13800138001",
+          "role": "student",
+          "reviewCount": 15,
+          "favoriteCount": 8,
+          "avgRating": 4.2
+        }
+      }
+    },
+    "updateProfile": {
+      "request": {
+        "method": "PUT",
+        "url": "/api/auth/profile",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "body": {
+          "email": "newemail@school.edu.cn",
+          "phone": "13900139000"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "更新成功",
+        "data": null
+      }
+    }
+  },
+  "dishes": {
+    "getList": {
+      "request": {
+        "method": "GET",
+        "url": "/api/dishes?page=1&pageSize=12&search=&canteenId=&categoryId=&sortBy=default&minPrice=&maxPrice="
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": {
+          "list": [
+            {
+              "id": 1,
+              "name": "红烧肉",
+              "canteenId": 1,
+              "canteenName": "第一食堂",
+              "categoryId": 1,
+              "categoryName": "荤菜",
+              "price": 15.00,
+              "image": "",
+              "description": "经典家常菜，选用优质五花肉，慢火炖制，入口即化",
+              "rating": 4.5,
+              "reviewCount": 128,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-15 10:30:00"
+            },
+            {
+              "id": 2,
+              "name": "糖醋排骨",
+              "canteenId": 1,
+              "canteenName": "第一食堂",
+              "categoryId": 1,
+              "categoryName": "荤菜",
+              "price": 18.00,
+              "image": "",
+              "description": "酸甜可口，外酥里嫩，深受学生喜爱",
+              "rating": 4.7,
+              "reviewCount": 96,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-15 11:00:00"
+            },
+            {
+              "id": 3,
+              "name": "宫保鸡丁",
+              "canteenId": 1,
+              "canteenName": "第一食堂",
+              "categoryId": 1,
+              "categoryName": "荤菜",
+              "price": 14.00,
+              "image": "",
+              "description": "川菜经典，鸡肉鲜嫩，花生酥脆",
+              "rating": 4.3,
+              "reviewCount": 85,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-16 09:00:00"
+            },
+            {
+              "id": 4,
+              "name": "清炒时蔬",
+              "canteenId": 2,
+              "canteenName": "第二食堂",
+              "categoryId": 2,
+              "categoryName": "素菜",
+              "price": 8.00,
+              "image": "",
+              "description": "新鲜时令蔬菜，清淡健康",
+              "rating": 4.0,
+              "reviewCount": 62,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-16 10:00:00"
+            },
+            {
+              "id": 5,
+              "name": "番茄蛋汤",
+              "canteenId": 2,
+              "canteenName": "第二食堂",
+              "categoryId": 3,
+              "categoryName": "汤类",
+              "price": 5.00,
+              "image": "",
+              "description": "酸甜开胃，营养丰富",
+              "rating": 4.2,
+              "reviewCount": 78,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-17 08:30:00"
+            },
+            {
+              "id": 6,
+              "name": "扬州炒饭",
+              "canteenId": 1,
+              "canteenName": "第一食堂",
+              "categoryId": 4,
+              "categoryName": "主食",
+              "price": 10.00,
+              "image": "",
+              "description": "粒粒分明，配料丰富",
+              "rating": 4.4,
+              "reviewCount": 112,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-17 09:00:00"
+            },
+            {
+              "id": 7,
+              "name": "麻婆豆腐",
+              "canteenId": 2,
+              "canteenName": "第二食堂",
+              "categoryId": 2,
+              "categoryName": "素菜",
+              "price": 9.00,
+              "image": "",
+              "description": "麻辣鲜香，下饭神器",
+              "rating": 4.6,
+              "reviewCount": 145,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-18 10:00:00"
+            },
+            {
+              "id": 8,
+              "name": "可乐鸡翅",
+              "canteenId": 3,
+              "canteenName": "清真食堂",
+              "categoryId": 1,
+              "categoryName": "荤菜",
+              "price": 16.00,
+              "image": "",
+              "description": "甜咸适中，鸡翅嫩滑",
+              "rating": 4.8,
+              "reviewCount": 167,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-18 11:00:00"
+            },
+            {
+              "id": 9,
+              "name": "酸辣土豆丝",
+              "canteenId": 1,
+              "canteenName": "第一食堂",
+              "categoryId": 2,
+              "categoryName": "素菜",
+              "price": 7.00,
+              "image": "",
+              "description": "酸辣爽脆，开胃小菜",
+              "rating": 4.1,
+              "reviewCount": 93,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-19 09:30:00"
+            },
+            {
+              "id": 10,
+              "name": "紫菜蛋花汤",
+              "canteenId": 3,
+              "canteenName": "清真食堂",
+              "categoryId": 3,
+              "categoryName": "汤类",
+              "price": 4.00,
+              "image": "",
+              "description": "清淡鲜美，餐前必备",
+              "rating": 3.9,
+              "reviewCount": 56,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-19 10:00:00"
+            },
+            {
+              "id": 11,
+              "name": "回锅肉",
+              "canteenId": 2,
+              "canteenName": "第二食堂",
+              "categoryId": 1,
+              "categoryName": "荤菜",
+              "price": 15.00,
+              "image": "",
+              "description": "川菜经典，肥而不腻",
+              "rating": 4.5,
+              "reviewCount": 108,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-20 09:00:00"
+            },
+            {
+              "id": 12,
+              "name": "干煸四季豆",
+              "canteenId": 1,
+              "canteenName": "第一食堂",
+              "categoryId": 2,
+              "categoryName": "素菜",
+              "price": 8.00,
+              "image": "",
+              "description": "干香入味，口感丰富",
+              "rating": 4.2,
+              "reviewCount": 71,
+              "isFavorite": false,
+              "status": 1,
+              "createdAt": "2024-01-20 10:30:00"
+            }
+          ],
+          "total": 20,
+          "page": 1,
+          "pageSize": 12
+        }
+      }
+    },
+    "getDetail": {
+      "request": {
+        "method": "GET",
+        "url": "/api/dishes/1"
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": {
+          "id": 1,
+          "name": "红烧肉",
+          "canteenId": 1,
+          "canteenName": "第一食堂",
+          "categoryId": 1,
+          "categoryName": "荤菜",
+          "price": 15.00,
+          "image": "",
+          "description": "经典家常菜，选用优质五花肉，慢火炖制，入口即化",
+          "rating": 4.5,
+          "reviewCount": 128,
+          "isFavorite": false,
+          "status": 1,
+          "createdAt": "2024-01-15 10:30:00",
+          "updatedAt": "2024-01-20 14:20:00"
+        }
+      }
+    },
+    "create": {
+      "request": {
+        "method": "POST",
+        "url": "/api/dishes",
+        "headers": {
+          "Authorization": "Bearer {admin-token}"
+        },
+        "body": {
+          "name": "糖醋排骨",
+          "canteenId": 1,
+          "categoryId": 1,
+          "price": 18.00,
+          "image": "",
+          "description": "酸甜可口，外酥里嫩",
+          "status": 1
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "创建成功",
+        "data": {
+          "id": 21
+        }
+      }
+    },
+    "update": {
+      "request": {
+        "method": "PUT",
+        "url": "/api/dishes/1",
+        "headers": {
+          "Authorization": "Bearer {admin-token}"
+        },
+        "body": {
+          "name": "红烧肉（升级版）",
+          "price": 16.00,
+          "status": 1
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "更新成功",
+        "data": null
+      }
+    },
+    "delete": {
+      "request": {
+        "method": "DELETE",
+        "url": "/api/dishes/1",
+        "headers": {
+          "Authorization": "Bearer {admin-token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "删除成功",
+        "data": null
+      }
+    },
+    "getCategories": {
+      "request": {
+        "method": "GET",
+        "url": "/api/dishes/categories"
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          { "id": 1, "name": "荤菜" },
+          { "id": 2, "name": "素菜" },
+          { "id": 3, "name": "汤类" },
+          { "id": 4, "name": "主食" },
+          { "id": 5, "name": "饮品" },
+          { "id": 6, "name": "小吃" }
+        ]
+      }
+    },
+    "getCanteens": {
+      "request": {
+        "method": "GET",
+        "url": "/api/dishes/canteens"
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          { "id": 1, "name": "第一食堂", "location": "教学楼A区" },
+          { "id": 2, "name": "第二食堂", "location": "教学楼B区" },
+          { "id": 3, "name": "清真食堂", "location": "生活区" }
+        ]
+      }
+    }
+  },
+  "reviews": {
+    "getList": {
+      "request": {
+        "method": "GET",
+        "url": "/api/reviews?dishId=1&sort=newest"
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          {
+            "id": 1,
+            "userId": 1,
+            "username": "student001",
+            "dishId": 1,
+            "dishName": "红烧肉",
+            "rating": 5,
+            "content": "非常好吃，味道很棒！分量也很足，推荐！",
+            "createdAt": "2024-01-20 12:30:00"
+          },
+          {
+            "id": 2,
+            "userId": 2,
+            "username": "student002",
+            "dishId": 1,
+            "dishName": "红烧肉",
+            "rating": 4,
+            "content": "味道不错，就是有点咸了",
+            "createdAt": "2024-01-20 13:00:00"
+          }
+        ]
+      }
+    },
+    "create": {
+      "request": {
+        "method": "POST",
+        "url": "/api/reviews",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "body": {
+          "dishId": 1,
+          "rating": 5,
+          "content": "非常好吃，味道很棒！分量也很足，推荐！"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "评价成功",
+        "data": {
+          "id": 13
+        }
+      }
+    },
+    "delete": {
+      "request": {
+        "method": "DELETE",
+        "url": "/api/reviews/1",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "删除成功",
+        "data": null
+      }
+    },
+    "getStats": {
+      "request": {
+        "method": "GET",
+        "url": "/api/reviews/stats/1"
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": {
+          "averageRating": 4.5,
+          "totalReviews": 128,
+          "ratingDistribution": {
+            "5": 80,
+            "4": 30,
+            "3": 10,
+            "2": 5,
+            "1": 3
+          }
+        }
+      }
+    }
+  },
+  "favorites": {
+    "getList": {
+      "request": {
+        "method": "GET",
+        "url": "/api/favorites",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          {
+            "id": 1,
+            "name": "红烧肉",
+            "canteenName": "第一食堂",
+            "price": 15.00,
+            "image": "",
+            "rating": 4.5,
+            "reviewCount": 128,
+            "favoritedAt": "2024-01-20 10:00:00"
+          },
+          {
+            "id": 2,
+            "name": "糖醋排骨",
+            "canteenName": "第一食堂",
+            "price": 18.00,
+            "image": "",
+            "rating": 4.7,
+            "reviewCount": 96,
+            "favoritedAt": "2024-01-21 11:00:00"
+          }
+        ]
+      }
+    },
+    "add": {
+      "request": {
+        "method": "POST",
+        "url": "/api/favorites",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        },
+        "body": {
+          "dishId": 1
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "收藏成功",
+        "data": null
+      }
+    },
+    "remove": {
+      "request": {
+        "method": "DELETE",
+        "url": "/api/favorites/1",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "取消收藏成功",
+        "data": null
+      }
+    },
+    "check": {
+      "request": {
+        "method": "GET",
+        "url": "/api/favorites/check/1",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": true
+      }
+    }
+  },
+  "recommendations": {
+    "personal": {
+      "request": {
+        "method": "GET",
+        "url": "/api/recommendations/personal",
+        "headers": {
+          "Authorization": "Bearer {token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          {
+            "id": 1,
+            "name": "红烧肉",
+            "canteenName": "第一食堂",
+            "price": 15.00,
+            "image": "",
+            "rating": 4.5,
+            "reviewCount": 128,
+            "matchRate": 95
+          },
+          {
+            "id": 2,
+            "name": "糖醋排骨",
+            "canteenName": "第一食堂",
+            "price": 18.00,
+            "image": "",
+            "rating": 4.7,
+            "reviewCount": 96,
+            "matchRate": 88
+          }
+        ]
+      }
+    },
+    "hot": {
+      "request": {
+        "method": "GET",
+        "url": "/api/recommendations/hot"
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          {
+            "id": 8,
+            "name": "可乐鸡翅",
+            "canteenName": "清真食堂",
+            "price": 16.00,
+            "image": "",
+            "rating": 4.8,
+            "reviewCount": 167
+          },
+          {
+            "id": 18,
+            "name": "酸菜鱼",
+            "canteenName": "第二食堂",
+            "price": 22.00,
+            "image": "",
+            "rating": 4.7,
+            "reviewCount": 186
+          }
+        ]
+      }
+    },
+    "new": {
+      "request": {
+        "method": "GET",
+        "url": "/api/recommendations/new"
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          {
+            "id": 20,
+            "name": "奶茶",
+            "canteenName": "清真食堂",
+            "price": 6.00,
+            "image": "",
+            "rating": 4.2,
+            "reviewCount": 145,
+            "createdAt": "2024-01-24 10:00:00"
+          }
+        ]
+      }
+    }
+  },
+  "admin": {
+    "dashboardStats": {
+      "request": {
+        "method": "GET",
+        "url": "/api/admin/dashboard/stats",
+        "headers": {
+          "Authorization": "Bearer {admin-token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": {
+          "totalDishes": 156,
+          "totalReviews": 2340,
+          "totalUsers": 1200,
+          "avgRating": 4.2
+        }
+      }
+    },
+    "dishRanking": {
+      "request": {
+        "method": "GET",
+        "url": "/api/admin/dashboard/dish-ranking?limit=10",
+        "headers": {
+          "Authorization": "Bearer {admin-token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          { "id": 8, "name": "可乐鸡翅", "rating": 4.8, "reviewCount": 167 },
+          { "id": 18, "name": "酸菜鱼", "rating": 4.7, "reviewCount": 186 },
+          { "id": 2, "name": "糖醋排骨", "rating": 4.7, "reviewCount": 96 },
+          { "id": 7, "name": "麻婆豆腐", "rating": 4.6, "reviewCount": 145 },
+          { "id": 15, "name": "红烧鱼", "rating": 4.6, "reviewCount": 92 },
+          { "id": 1, "name": "红烧肉", "rating": 4.5, "reviewCount": 128 },
+          { "id": 11, "name": "回锅肉", "rating": 4.5, "reviewCount": 108 },
+          { "id": 6, "name": "扬州炒饭", "rating": 4.4, "reviewCount": 112 },
+          { "id": 16, "name": "地三鲜", "rating": 4.4, "reviewCount": 78 },
+          { "id": 3, "name": "宫保鸡丁", "rating": 4.3, "reviewCount": 85 }
+        ]
+      }
+    },
+    "reviewTrend": {
+      "request": {
+        "method": "GET",
+        "url": "/api/admin/dashboard/review-trend?days=30",
+        "headers": {
+          "Authorization": "Bearer {admin-token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          { "date": "2024-01-01", "count": 45 },
+          { "date": "2024-01-02", "count": 52 },
+          { "date": "2024-01-03", "count": 48 },
+          { "date": "2024-01-04", "count": 61 },
+          { "date": "2024-01-05", "count": 55 },
+          { "date": "2024-01-06", "count": 42 },
+          { "date": "2024-01-07", "count": 38 },
+          { "date": "2024-01-08", "count": 67 },
+          { "date": "2024-01-09", "count": 72 },
+          { "date": "2024-01-10", "count": 58 }
+        ]
+      }
+    },
+    "canteenComparison": {
+      "request": {
+        "method": "GET",
+        "url": "/api/admin/dashboard/canteen-comparison",
+        "headers": {
+          "Authorization": "Bearer {admin-token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": [
+          {
+            "id": 1,
+            "name": "第一食堂",
+            "dishCount": 80,
+            "reviewCount": 1200,
+            "avgRating": 4.3
+          },
+          {
+            "id": 2,
+            "name": "第二食堂",
+            "dishCount": 65,
+            "reviewCount": 980,
+            "avgRating": 4.1
+          },
+          {
+            "id": 3,
+            "name": "清真食堂",
+            "dishCount": 45,
+            "reviewCount": 560,
+            "avgRating": 4.4
+          }
+        ]
+      }
+    },
+    "getReviews": {
+      "request": {
+        "method": "GET",
+        "url": "/api/admin/reviews?page=1&pageSize=10&dishName=&username=&rating=",
+        "headers": {
+          "Authorization": "Bearer {admin-token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "success",
+        "data": {
+          "list": [
+            {
+              "id": 1,
+              "userId": 1,
+              "username": "student001",
+              "dishId": 1,
+              "dishName": "红烧肉",
+              "rating": 5,
+              "content": "非常好吃，味道很棒！分量也很足，推荐！",
+              "createdAt": "2024-01-20 12:30:00"
+            },
+            {
+              "id": 2,
+              "userId": 2,
+              "username": "student002",
+              "dishId": 1,
+              "dishName": "红烧肉",
+              "rating": 4,
+              "content": "味道不错，就是有点咸了",
+              "createdAt": "2024-01-20 13:00:00"
+            }
+          ],
+          "total": 12,
+          "page": 1,
+          "pageSize": 10
+        }
+      }
+    },
+    "deleteReview": {
+      "request": {
+        "method": "DELETE",
+        "url": "/api/admin/reviews/1",
+        "headers": {
+          "Authorization": "Bearer {admin-token}"
+        }
+      },
+      "response": {
+        "code": 200,
+        "message": "删除成功",
+        "data": null
+      }
+    }
+  }
+}
